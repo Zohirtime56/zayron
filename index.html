@@ -204,11 +204,11 @@ const T={
   boostTitle:'تعزيز التعدين',friendsTitle:'الأصدقاء',copyBtn:'📋 نسخ رابط الإحالة',refSub:'كل صديق يقفل المستوى 2 (15,000 ZYN): +50 ZYN لك وله (حد أقصى 20 إحالة في اليوم)',
   minedL:'الرصيد المُعدَّن',inGameBadge:'داخل التطبيق • لا يؤثر على المستوى',vaultL:'ضمان ZYRON Vault',raisesL:'يرفع المستوى',totalWdL:'إجمالي السحوبات',
   disconnectBtn:'فصل المحفظة',changeBtn:'تغيير',wdTitle:'سحب ZYN',
-  wdRules:e=>`ⓘ شروط السحب: الحد الأدنى $${e.minUsd} (≈ ${fmtN(e.minWithdrawZyn)} ZYN) • الطلب الواحد حتى ${e.requestPct*100}% من المقفل (وبحد أدنى ${fmtI(e.freeRequestCap)} ZYN) • رسوم ${e.feeL1*100}% (المستوى 1) إلى ${e.feeL500*100}% (المستوى 500) • ميزانية يومية عامة ${e.budgetPct*100}% من الـ pool • طلب واحد معلق • طلب كل ${e.cooldownHours} ساعة • الدفع للمحفظة المربوطة فقط • فك القفل بعد ${e.unlockDays} أيام`,
+  wdRules:e=>`ⓘ شروط السحب: الحد الأدنى 1000 ZYN • عدد غير محدود من الطلبات في اليوم • الشرط الوحيد: رصيد كافٍ • المعالجة خلال 1-24 ساعة • رسوم الشبكة 0%`,
   wdAmtPh:'المبلغ ZYN',wdWalletPh:'محفظة TON - UQ... أو EQ...',wdBtn:'طلب سحب',wdHistoryTitle:'سجل السحوبات',wdEmpty:'لا توجد سحوبات بعد',
   tabMining:'التعدين',tabSwap:'تبادل',tabMenu:'القائمة',tabFriends:'الأصدقاء',tabWallet:'المحفظة',
   lvlsTitle:'نظام الـ 500 مستوى',leaguesTab:'الدوريات',allTab:'جميع المستويات',showAllBtn:'→ عرض المتطلبات التفصيلية',filterAll:'الكل',
-  yourStatus:'حالتك الحالية:',stLevelL:'المستوى',stSpeedL:'السرعة',stBoostL:'التعزيز',wdInfo:s=>s.fee===null||s.fee===undefined?'':`رسومك ${(s.fee*100).toFixed(1)}% • الحد الأقصى للطلب ${fmtN(s.maxRequest)} ZYN • المتبقي من الميزانية اليومية ${fmtN(s.budgetLeft)} ZYN`,boostBuy:(c,b)=>`⚡ تعزيز x1.5: ${fmtN(c)} ZYN (+${fmtN(b)} ZYN في اليوم)`,boostNone:'التعزيز غير متاح حالياً',okBtn:'فهمت',
+  yourStatus:'حالتك الحالية:',stLevelL:'المستوى',stSpeedL:'السرعة',stBoostL:'التعزيز',wdInfo:s=>s.fee===null||s.fee===undefined?'':`رسومك ${(s.fee*100).toFixed(1)}%`,boostBuy:(c,b)=>`⚡ تعزيز x1.5: ${fmtN(c)} ZYN (+${fmtN(b)} ZYN في اليوم)`,boostNone:'التعزيز غير متاح حالياً',okBtn:'فهمت',
   claimed:'تم التحصيل ✅',copied:'تم النسخ ✅',disconnected:'تم فصل المحفظة وإعادة المستوى إلى 1',connectFirst:'اربط محفظتك أولاً',
   connErr:'⚠️ خطأ في الاتصال',youHere:'أنت هنا',maxLevel:'وصلت إلى المستوى الأقصى 500 👑',walletConnected:'المحفظة مربوطة',walletNotConnected:'المحفظة غير مربوطة',
   wdSent:'تم إرسال طلب السحب ✅',wdQueued:p=>`⏳ الميزانية اليومية ممتلئة. طلبك في الطابور، موقعك ${p}. ستتم معالجته بالترتيب.`,stQueued:'في الطابور ⏳',minWd:m=>m?`الحد الأدنى ${fmtN(m)} ZYN`:'المبلغ غير صالح',badWallet:'أدخل عنوان محفظة صحيحاً',tonErr:'❌ خطأ في الاتصال بشبكة TON',
@@ -217,7 +217,7 @@ const T={
   lvlLockL:'اقفل',lvlDayL:'تربح في اليوم',lvlHourL:'تربح في الساعة',lvlRetL:'استرجاع بعد',daysW:'يوم',freeTag:'مجاني - ابدأ مجانا',lockUpBtn:'اقفل واطلع',leagueNames:['غير نشط','🥉 برونزي','🥈 فضي','🥇 ذهبي','💎 بلاتيني','👑 أسطوري'],
   refs:s=>`إحالاتك: ${s.refs} • أرباح الإحالة: ${s.refEarn} ZYN`,
   boost:s=>`التعزيز الحالي: x${s.boost}`,
-  wdPendingMsg:s=>`⏳ لديك طلب سحب ${Math.floor(s.pendingWithdraw).toLocaleString()} ZYN ${s.pendingWithdrawStatus==='sending'?'قيد الإرسال 📤':(s.pendingWithdrawStatus==='queued'?`في الطابور (الموقع ${s.withdrawQueue?s.withdrawQueue.position:'-'}) ⏳`:'قيد المعالجة ⏳')} - لا يمكن تقديم طلب جديد الآن.`,
+  wdPendingMsg:s=>`⏳ لديك طلب سحب ${Math.floor(s.pendingWithdraw).toLocaleString()} ZYN ${s.pendingWithdrawStatus==='sending'?'قيد الإرسال 📤':(s.pendingWithdrawStatus==='queued'?`في الطابور (الموقع ${s.withdrawQueue?s.withdrawQueue.position:'-'}) ⏳`:'قيد المعالجة ⏳')} - يمكنك تقديم طلب جديد.`,
   nextTxt:(need,nxt)=>`${Math.max(0,Math.floor(need)).toLocaleString()} ZYN مقفلة إلى المستوى ${nxt}`,
   levelLine:(lvl,lg,on)=>`المستوى ${lvl} • ${lg} • ${on?'التعدين نشط':'متوقف مؤقتاً'}`,
   swapOut:usd=>`القيمة التقريبية: $${usd.toFixed(4)}`,
@@ -240,11 +240,11 @@ const T={
   boostTitle:'Mining boost',friendsTitle:'Friends',copyBtn:'📋 Copy referral link',refSub:'Each friend who locks level 2 (15,000 ZYN): +50 ZYN for you and them (max 20 referrals per day)',
   minedL:'Mined balance',inGameBadge:'In-app • does not affect level',vaultL:'ZYRON Vault stake',raisesL:'raises your level',totalWdL:'Total withdrawn',
   disconnectBtn:'Disconnect wallet',changeBtn:'Change',wdTitle:'Withdraw ZYN',
-  wdRules:e=>`ⓘ Withdrawal rules: minimum $${e.minUsd} (≈ ${fmtN(e.minWithdrawZyn)} ZYN) • one request up to ${e.requestPct*100}% of your locked amount (at least ${fmtI(e.freeRequestCap)} ZYN) • fee ${e.feeL1*100}% (level 1) down to ${e.feeL500*100}% (level 500) • shared daily budget ${e.budgetPct*100}% of the pool • one open request • one request per ${e.cooldownHours}h • paid only to your linked wallet • unlock takes ${e.unlockDays} days`,
+  wdRules:e=>`ⓘ Withdrawal rules: minimum 1000 ZYN • unlimited requests per day • only condition: enough balance • processing within 1-24h • 0% network fee`,
   wdAmtPh:'Amount ZYN',wdWalletPh:'TON wallet - UQ... or EQ...',wdBtn:'Request withdrawal',wdHistoryTitle:'Withdrawal history',wdEmpty:'No withdrawals yet',
   tabMining:'Mining',tabSwap:'Swap',tabMenu:'Menu',tabFriends:'Friends',tabWallet:'Wallet',
   lvlsTitle:'The 500-level system',leaguesTab:'Leagues',allTab:'All levels',showAllBtn:'→ View detailed requirements',filterAll:'All',
-  yourStatus:'Your current status:',stLevelL:'Level',stSpeedL:'Speed',stBoostL:'Boost',wdInfo:s=>s.fee===null||s.fee===undefined?'':`Your fee ${(s.fee*100).toFixed(1)}% • max per request ${fmtN(s.maxRequest)} ZYN • daily budget left ${fmtN(s.budgetLeft)} ZYN`,boostBuy:(c,b)=>`⚡ Boost x1.5: ${fmtN(c)} ZYN (+${fmtN(b)} ZYN per day)`,boostNone:'Boost is not available right now',okBtn:'Got it',
+  yourStatus:'Your current status:',stLevelL:'Level',stSpeedL:'Speed',stBoostL:'Boost',wdInfo:s=>s.fee===null||s.fee===undefined?'':`Your fee ${(s.fee*100).toFixed(1)}%`,boostBuy:(c,b)=>`⚡ Boost x1.5: ${fmtN(c)} ZYN (+${fmtN(b)} ZYN per day)`,boostNone:'Boost is not available right now',okBtn:'Got it',
   claimed:'Claimed ✅',copied:'Copied ✅',disconnected:'Wallet disconnected, level reset to 1',connectFirst:'Connect your wallet first',
   connErr:'⚠️ Connection error',youHere:'You are here',maxLevel:'Max level 500 reached 👑',walletConnected:'Wallet connected',walletNotConnected:'Wallet not connected',
   wdSent:'Withdrawal request sent ✅',wdQueued:p=>`⏳ Daily budget is full. Your request is queued at position ${p}. It is processed in order.`,stQueued:'Queued ⏳',minWd:m=>m?`Minimum is ${fmtN(m)} ZYN`:'Invalid amount',badWallet:'Enter a valid wallet address',tonErr:'❌ TON network error',
@@ -253,7 +253,7 @@ const T={
   lvlLockL:'Lock',lvlDayL:'You earn per day',lvlHourL:'You earn per hour',lvlRetL:'Returned after',daysW:'days',freeTag:'Free - start for free',lockUpBtn:'Lock and level up',leagueNames:['Inactive','🥉 Bronze','🥈 Silver','🥇 Gold','💎 Platinum','👑 Legendary'],
   refs:s=>`Referrals: ${s.refs} • Referral earnings: ${s.refEarn} ZYN`,
   boost:s=>`Current boost: x${s.boost}`,
-  wdPendingMsg:s=>`⏳ You have a ${Math.floor(s.pendingWithdraw).toLocaleString()} ZYN withdrawal ${s.pendingWithdrawStatus==='sending'?'being sent 📤':(s.pendingWithdrawStatus==='queued'?`queued (position ${s.withdrawQueue?s.withdrawQueue.position:'-'}) ⏳`:'pending ⏳')} - you cannot request a new one now.`,
+  wdPendingMsg:s=>`⏳ You have a ${Math.floor(s.pendingWithdraw).toLocaleString()} ZYN withdrawal ${s.pendingWithdrawStatus==='sending'?'being sent 📤':(s.pendingWithdrawStatus==='queued'?`queued (position ${s.withdrawQueue?s.withdrawQueue.position:'-'}) ⏳`:'pending ⏳')} - you can still submit a new request.`,
   nextTxt:(need,nxt)=>`${Math.max(0,Math.floor(need)).toLocaleString()} ZYN locked to reach level ${nxt}`,
   levelLine:(lvl,lg,on)=>`Level ${lvl} • ${lg} • ${on?'Mining active':'Paused'}`,
   swapOut:usd=>`Approx. value: $${usd.toFixed(4)}`,
@@ -330,7 +330,7 @@ function render(){
   document.getElementById('stBoost').textContent='x'+(state.boost||1);
   renderEcon();
   const pw=document.getElementById('wdPending'); const wdBtn=document.getElementById('wdBtn');
-  if(state.pendingWithdraw>0){ pw.classList.remove('hidden'); pw.textContent=t('wdPendingMsg')(state); wdBtn.disabled=true; }
+  if(state.pendingWithdraw>0){ pw.classList.remove('hidden'); pw.textContent=t('wdPendingMsg')(state); wdBtn.disabled=false; }
   else { pw.classList.add('hidden'); wdBtn.disabled=false; }
   { const off=!(econ&&econ.boostEnabled); const bc_=document.getElementById('boostBtn'); const card=bc_&&bc_.closest('.card'); if(card) card.style.display=off?'none':''; const st=document.getElementById('boostVal'); const tile=st&&st.closest('.stat'); if(tile) tile.style.display=off?'none':''; const sb=document.getElementById('stBoost'); const sbd=sb&&sb.parentElement; if(sbd) sbd.style.display=off?'none':''; }
   const bb=document.getElementById('boostBtn'); if(bb){ const bc=state.boostCost||0; bb.textContent = bc>0 ? t('boostBuy')(bc,state.boostBonusPerDay||0) : t('boostNone'); bb.disabled = !(bc>0); }
@@ -376,7 +376,6 @@ async function claim(){
 async function doWithdraw(){
   const amt = parseFloat(document.getElementById('wdAmount').value||'0');
   const msg=document.getElementById('wdMsg');
-  if(state.pendingWithdraw>0){ msg.textContent=t('wdPendingMsg')(state); return; }
   if(!walletAddr && !state.wallet){ msg.textContent=t('connectFirst'); return; }
   if(!(amt>0)){ msg.textContent=t('minWd')(econ&&econ.minWithdrawZyn); return; }
   if(econ && econ.minWithdrawZyn && amt<econ.minWithdrawZyn){ msg.textContent=t('minWd')(econ.minWithdrawZyn); return; }
@@ -384,7 +383,7 @@ async function doWithdraw(){
   try{
     // no wallet is sent: the server pays ONLY the wallet linked to the account
     const res = await api('/api/withdraw',{init_data:tg?.initData||'', amount:amt});
-    if(res.ok){ state.balance=res.balance; state.pendingWithdraw=amt; state.pendingWithdrawStatus=res.queued?'queued':'pending'; if(res.queued){state.withdrawQueue={position:res.position};} msg.textContent=(res.queued?t('wdQueued')(res.position):t('wdSent'))+(res.net!==undefined&&res.net!==null?` (${fmtN(res.net)} ZYN)`:''); loadWithdrawals(); }
+    if(res.ok){ state.balance=res.balance; state.pendingWithdraw=amt; state.pendingWithdrawStatus=res.queued?'queued':'pending'; if(res.queued){state.withdrawQueue={position:res.position};} msg.textContent=(res.queued?t('wdQueued')(res.position):t('wdSent'))+(res.net!==undefined&&res.net!==null?` (${fmtN(res.net)} ZYN)`:''); loadWithdrawals(); document.getElementById('wdBtn').disabled=false; }
     else { msg.textContent='❌ '+(res.error||''); document.getElementById('wdBtn').disabled=false; }
   }catch(e){ msg.textContent=t('connErr'); document.getElementById('wdBtn').disabled=false; }
   render();
