@@ -181,7 +181,7 @@ radial-gradient(700px 520px at 110% 80%,rgba(255,190,40,.05) 0%,transparent 55%)
 <div id="tab-menu" class="hidden"><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span data-i18n="tasksTitle">المهام - اربح ZYN</span></h3><div class="small" data-i18n="tasksSub">أنجز المهام واحصل على المكافأة مرة واحدة.</div><div class="flex"><button class="btn ghost" onclick="openCh()"><span data-i18n="joinCh">انضم للقناة</span> @zayronb</button><button class="btn ghost" onclick="doTask('ch',this)"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> <span data-i18n="taskCh">القناة</span> +500</button><button class="btn ghost" onclick="doTask('inv',this)"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <span data-i18n="taskInv">دعوة صديق</span> +1000</button></div></div><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 15 2 2 4-4"/></span><span data-i18n="ciTitle">المكافأة اليومية</span></h3><div class="small" id="ciSub"></div><div class="ci-days" id="ciDays"></div><button class="btn" id="ciBtn" onclick="doCheckin(this)">...</button></div><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5V7a3 3 0 0 0 3 3M16 5.5h3V7a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M9.5 17h5"/></svg></span><span data-i18n="invTasksTitle">مهام الدعوات</span></h3><div class="small" data-i18n="invTasksSub">ادع أصدقاء يصلون للمستوى 2 واحصل على مكافآت كبيرة. كل مكافأة تُستلم مرة واحدة.</div><div class="small" id="invCount" style="margin-top:6px"></div><div id="invTasks"></div></div><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></span><span data-i18n="chanTitle">القنوات الرسمية</span></h3><div class="flex"><button class="btn ghost" onclick="openLink(CH_URL)"><span data-i18n="chanUpdates">📣 قناة التحديثات</span></button><button class="btn ghost" onclick="openLink((econ&&econ.proofsUrl)||PROOFS_URL)"><span data-i18n="chanProofs">📢 إثباتات السحب</span></button></div></div><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span data-i18n="boostTitle">تعزيز التعدين</span></h3><div class="small" id="boostTxt"></div><div class="boost-grid" style="grid-template-columns:1fr"><button id="boostBtn" onclick="buyBoost()">...</button></div></div></div>
 
 <!-- FRIENDS -->
-<div id="tab-friends" class="hidden"><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="friendsTitle">الأصدقاء</span></h3><div class="small" id="refInfo"></div><input class="inp" id="refLink" readonly dir="ltr" style="text-align:left"><button class="btn" onclick="copyRef()" data-i18n="copyBtn">📋 نسخ رابط الإحالة</button><h4 class="rl-title" data-i18n="refListTitle">الأصدقاء المدعوون</h4><div id="refList"></div></div><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5V7a3 3 0 0 0 3 3M16 5.5h3V7a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M9.5 17h5"/></span><span data-i18n="lbTitle">ترتيب المدعوين الأسبوعي</span></h3><div class="small" id="lbSub"></div><div id="lbList"></div></div></div>
+<div id="tab-friends" class="hidden"><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="friendsTitle">الأصدقاء</span></h3><div class="small" id="refInfo"></div><div class="small" id="refRule" style="margin-top:6px;color:#ffd700"></div><input class="inp" id="refLink" readonly dir="ltr" style="text-align:left"><button class="btn" onclick="copyRef()" data-i18n="copyBtn">📋 نسخ رابط الإحالة</button><h4 class="rl-title" data-i18n="refListTitle">الأصدقاء المدعوون</h4><div id="refList"></div></div><div class="card"><h3><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5V7a3 3 0 0 0 3 3M16 5.5h3V7a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M9.5 17h5"/></span><span data-i18n="lbTitle">ترتيب المدعوين الأسبوعي</span></h3><div class="small" id="lbSub"></div><div id="lbList"></div></div></div>
 
 <!-- WALLET -->
 <div id="tab-wallet" class="hidden">
@@ -231,7 +231,7 @@ const T={
   burnBox:'🛡️ فك القفل قبل 40 يوماً من وقت القفل: يرجع لك 70% وتُحرق 30%. بعد 40 يوماً يرجع لك المبلغ كاملاً. الفك يدوي وبعد 7 أيام، والمبلغ المطلوب يخرج من المستوى والأرباح فور الطلب.',
   tonCardTitle:'محفظة TON',tonCardSub:'اربط محفظتك ليرى التطبيق كميتك المقفلة من ZYN ويحدد مستواك.',
   connecting:'جاري الربط... انتظر',connectFail:'تعطل الربط، حاول مرة أخرى',retryBtn:'إعادة المحاولة',checkBtn:'🔄 تحقق من رصيد المحفظة',reconnectBtn:'🔁 ربط من جديد',
-  swapTitle:'تبادل',swapSub:'بدّل ZYN إلى TON والعكس عبر STON.fi.',swapPh:'المبلغ ZYN - مثال: 10000',swapBtn:'↗ فتح التبادل في STON.fi',swapPrice:e=>`السعر المرجعي (يحدده الأدمن): 1 ZYN = $${e.price||'?'}`,
+  swapTitle:'تبادل',swapSub:'بدّل ZYN إلى TON والعكس عبر STON.fi.',swapPh:'المبلغ ZYN - مثال: 10000',swapBtn:'↗ فتح التبادل في STON.fi',swapPrice:e=>zpLine('ar'),
   tasksTitle:'المهام - اربح ZYN',tasksSub:'أنجز المهام واحصل على المكافأة مرة واحدة.',taskCh:'تحقق من القناة',joinCh:'انضم للقناة',taskGrp:'المجموعة',taskX:'تابعنا',taskInv:'دعوة صديق',
   boostTitle:'تعزيز التعدين',friendsTitle:'الأصدقاء',copyBtn:'📋 نسخ رابط الإحالة',frozenMsg:'⚠️ حسابك قيد المراجعة. السحب والمكافآت متوقفة مؤقتاً حتى تنتهي المراجعة.',proofsLink:'📢 شاهد إثباتات السحب',ciTitle:'المكافأة اليومية',ciSubStreak:n=>`سلسلتك: ${n} يوم. لا تفوت يوماً حتى لا تبدأ من جديد.`,ciClaim:n=>`استلم +${n} ZYN`,ciDone:'✅ تم اليوم، ارجع غداً',ciDayL:'يوم',chanTitle:'القنوات الرسمية',chanUpdates:'📣 قناة التحديثات',chanProofs:'📢 إثباتات السحب',lbTitle:'ترتيب المدعوين الأسبوعي',lbSub:(p,m)=>`أكثر من يدعو أصدقاء يصلون للمستوى 2 هذا الأسبوع. الجوائز: ${p.map(x=>x.toLocaleString()).join(' / ')} ZYN للمراتب 1-3 (الحد الأدنى ${m} دعوات). تنتهي: `,lbEmpty:'ما كاين حتى دعوة هذا الأسبوع بعد',lbMe:(r,n)=>r?`ترتيبك: ${r} • دعواتك: ${n}`:'ما عندك دعوات هذا الأسبوع بعد',tutSkip:'تخطي',tutNext:'التالي',tutDone:'ابدأ',tut1T:'ابدأ التعدين',tut1D:'اضغط زر ابدأ التعدين، وارجع كل يوم لتحصيل أرباحك وأخذ المكافأة اليومية.',tut2T:'ارفع مستواك وادعُ أصدقاءك',tut2D:'اقفل ZYN في محفظتك لرفع المستوى. كل صديق يصل للمستوى 2 يعطيك +1000 ZYN، ومهام الدعوات تعطيك مكافآت أكبر.',tut3T:'اسحب أرباحك',tut3D:'اربط محفظتك TON واطلب السحب (الحد الأدنى 1000 ZYN). شاهد إثباتات السحب في قناتنا.',invTasksTitle:'مهام الدعوات',invTasksSub:'ادع أصدقاء يصلون للمستوى 2 واحصل على مكافآت كبيرة. كل مكافأة تُستلم مرة واحدة.',invCountL:n=>`أصدقاء وصلوا للمستوى 2: ${n}`,invGoal:n=>`ادع ${n} أصدقاء`,invClaim:'استلام',invClaimed:'✅ تم الاستلام',refListTitle:'الأصدقاء المدعوون',refEmpty:'ما دعوت حتى صديق بعد',refPending:'⏳ قيد المراجعة',refSub:'كل صديق يقفل المستوى 2 (15,000 ZYN): +1000 ZYN لك أنت فقط (بدون حد يومي)',
   minedL:'الرصيد المُعدَّن',inGameBadge:'داخل التطبيق • لا يؤثر على المستوى',vaultL:'ضمان ZYRON Vault',raisesL:'يرفع المستوى',totalWdL:'إجمالي السحوبات',
@@ -247,12 +247,13 @@ const T={
   stPending:'قيد المعالجة ⏳',stSending:'قيد الإرسال 📤',stDone:'تم ✅',stRejected:'مرفوض ❌',
   showFirst30:'عرض أول 30 مستوى - استخدم الفلاتر لعرض الباقي',inactive:'غير نشط',lvlStopped:'التعدين متوقف',perDay:'/ يوم',perHour:'/ ساعة',lockedUnit:'ZYN مقفلة',
   lvlLockL:'اقفل',lvlDayL:'تربح في اليوم',lvlHourL:'تربح في الساعة',lvlRetL:'استرجاع بعد',daysW:'يوم',freeTag:'مجاني - ابدأ مجانا',lockUpBtn:'اقفل واطلع',leagueNames:['غير نشط','🥉 برونزي','🥈 فضي','🥇 ذهبي','💎 بلاتيني','👑 أسطوري'],
+  refRule:b=>`كل إحالة تربحك ${b} ZYN، تُدفع عندما يصل صديقك إلى المستوى 2، بدون حد يومي.`,
   refs:s=>`إحالاتك: ${s.refs} • أرباح الإحالة: ${s.refEarn} ZYN`,
   boost:s=>`التعزيز الحالي: x${s.boost}`,
   wdPendingMsg:s=>`⏳ لديك طلب سحب ${Math.floor(s.pendingWithdraw).toLocaleString()} ZYN ${s.pendingWithdrawStatus==='sending'?'قيد الإرسال 📤':(s.pendingWithdrawStatus==='queued'?`في الطابور (الموقع ${s.withdrawQueue?s.withdrawQueue.position:'-'}) ⏳`:'قيد المعالجة ⏳')} - يمكنك تقديم طلب جديد.`,
   nextTxt:(need,nxt)=>`${Math.max(0,Math.floor(need)).toLocaleString()} ZYN مقفلة إلى المستوى ${nxt}`,
   levelLine:(lvl,lg,on)=>`المستوى ${lvl} • ${lg} • ${on?'التعدين نشط':'متوقف مؤقتاً'}`,
-  swapOut:usd=>`القيمة التقريبية: $${usd.toFixed(4)}`,
+  swapOut:usd=>zpOut('ar',usd),
   onchainMsg:(bal,lvl)=>`لديك ${bal.toLocaleString()} ZYN في محفظتك • المستوى ${lvl} (المستوى من القفل فقط)`,
   balToast:bal=>`رصيدك في المحفظة (غير مقفل): ${bal.toLocaleString()} ZYN`
  },
@@ -267,7 +268,7 @@ const T={
   burnBox:'🛡️ Unlock before the lock is 40 days old: 70% back, 30% burned. After 40 days you get everything back. Unlock is manual and takes 7 days; the requested amount stops counting for level and earnings at once.',
   tonCardTitle:'TON Wallet',tonCardSub:'Connect your wallet so the app can see your locked ZYN and set your level.',
   connecting:'Connecting... please wait',connectFail:'Connection failed, try again',retryBtn:'Retry',checkBtn:'🔄 Check wallet balance',reconnectBtn:'🔁 Reconnect',
-  swapTitle:'Swap',swapSub:'Swap ZYN to TON and back via STON.fi.',swapPh:'Amount ZYN - e.g. 10000',swapBtn:'↗ Open swap on STON.fi',swapPrice:e=>`Reference price (set by the admin): 1 ZYN = $${e.price||'?'}`,
+  swapTitle:'Swap',swapSub:'Swap ZYN to TON and back via STON.fi.',swapPh:'Amount ZYN - e.g. 10000',swapBtn:'↗ Open swap on STON.fi',swapPrice:e=>zpLine('en'),
   tasksTitle:'Tasks - earn ZYN',tasksSub:'Complete tasks and get a one-time reward.',taskCh:'Verify channel',joinCh:'Join channel',taskGrp:'Group',taskX:'Follow us',taskInv:'Invite a friend',
   boostTitle:'Mining boost',friendsTitle:'Friends',copyBtn:'📋 Copy referral link',frozenMsg:'⚠️ Your account is under review. Withdrawals and rewards are paused until the review ends.',proofsLink:'📢 See withdrawal proofs',ciTitle:'Daily check-in',ciSubStreak:n=>`Your streak: ${n} days. Do not miss a day or it starts over.`,ciClaim:n=>`Claim +${n} ZYN`,ciDone:'✅ Done today, come back tomorrow',ciDayL:'Day',chanTitle:'Official channels',chanUpdates:'📣 Updates channel',chanProofs:'📢 Withdrawal proofs',lbTitle:'Weekly top inviters',lbSub:(p,m)=>`Who invites the most friends reaching level 2 this week. Prizes: ${p.map(x=>x.toLocaleString()).join(' / ')} ZYN for ranks 1-3 (minimum ${m} invites). Ends: `,lbEmpty:'No invites this week yet',lbMe:(r,n)=>r?`Your rank: ${r} • your invites: ${n}`:'You have no invites this week yet',tutSkip:'Skip',tutNext:'Next',tutDone:'Start',tut1T:'Start mining',tut1D:'Tap Start mining and come back every day to collect your earnings and the daily reward.',tut2T:'Level up and invite friends',tut2D:'Lock ZYN in your wallet to raise your level. Each friend who reaches level 2 gives you +1000 ZYN, and invite tasks pay bigger rewards.',tut3T:'Withdraw your earnings',tut3D:'Connect your TON wallet and request a withdrawal (minimum 1000 ZYN). See withdrawal proofs in our channel.',invTasksTitle:'Invite tasks',invTasksSub:'Invite friends who reach level 2 and earn big rewards. Each reward can be claimed once.',invCountL:n=>`Friends who reached level 2: ${n}`,invGoal:n=>`Invite ${n} friends`,invClaim:'Claim',invClaimed:'✅ Claimed',refListTitle:'Invited friends',refEmpty:'No invited friends yet',refPending:'⏳ Under review',refSub:'Each friend who locks level 2 (15,000 ZYN): +1000 ZYN for you only (no daily limit)',
   minedL:'Mined balance',inGameBadge:'In-app • does not affect level',vaultL:'ZYRON Vault stake',raisesL:'raises your level',totalWdL:'Total withdrawn',
@@ -283,12 +284,13 @@ const T={
   stPending:'Pending ⏳',stSending:'Sending 📤',stDone:'Done ✅',stRejected:'Rejected ❌',
   showFirst30:'Showing first 30 levels - use the filters for the rest',inactive:'Inactive',lvlStopped:'Mining stopped',perDay:'/ day',perHour:'/ hour',lockedUnit:'ZYN locked',
   lvlLockL:'Lock',lvlDayL:'You earn per day',lvlHourL:'You earn per hour',lvlRetL:'Returned after',daysW:'days',freeTag:'Free - start for free',lockUpBtn:'Lock and level up',leagueNames:['Inactive','🥉 Bronze','🥈 Silver','🥇 Gold','💎 Platinum','👑 Legendary'],
+  refRule:b=>`Every referral earns you ${b} ZYN, paid when your friend reaches level 2. No daily limit.`,
   refs:s=>`Referrals: ${s.refs} • Referral earnings: ${s.refEarn} ZYN`,
   boost:s=>`Current boost: x${s.boost}`,
   wdPendingMsg:s=>`⏳ You have a ${Math.floor(s.pendingWithdraw).toLocaleString()} ZYN withdrawal ${s.pendingWithdrawStatus==='sending'?'being sent 📤':(s.pendingWithdrawStatus==='queued'?`queued (position ${s.withdrawQueue?s.withdrawQueue.position:'-'}) ⏳`:'pending ⏳')} - you can still submit a new request.`,
   nextTxt:(need,nxt)=>`${Math.max(0,Math.floor(need)).toLocaleString()} ZYN locked to reach level ${nxt}`,
   levelLine:(lvl,lg,on)=>`Level ${lvl} • ${lg} • ${on?'Mining active':'Paused'}`,
-  swapOut:usd=>`Approx. value: $${usd.toFixed(4)}`,
+  swapOut:usd=>zpOut('en',usd),
   onchainMsg:(bal,lvl)=>`You have ${bal.toLocaleString()} ZYN in your wallet • Level ${lvl} (level comes from locking only)`,
   balToast:bal=>`Your wallet balance (not locked): ${bal.toLocaleString()} ZYN`
  }
@@ -302,7 +304,7 @@ function applyI18n(){
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ const v=T[lang][el.dataset.i18nPh]; if(typeof v==='string') el.placeholder=v; });
 }
 function setLang(l){ lang=l; localStorage.setItem('zyron_lang',l); document.getElementById('arBtn').classList.toggle('active',l==='ar'); document.getElementById('enBtn').classList.toggle('active',l==='en'); applyI18n(); render(); loadWithdrawals(); }
-function showTab(tab,el){['mining','swap','menu','friends','wallet'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden')); document.getElementById('tab-'+tab).classList.remove('hidden'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active')); if(el) el.classList.add('active'); if(tab==='wallet') loadWithdrawals(); if(tab==='friends'){ loadReferrals(); loadLeaderboard(); }}
+function showTab(tab,el){['mining','swap','menu','friends','wallet'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden')); document.getElementById('tab-'+tab).classList.remove('hidden'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active')); if(el) el.classList.add('active'); if(tab==='swap') loadZynPrice(); if(tab==='wallet') loadWithdrawals(); if(tab==='friends'){ loadReferrals(); loadLeaderboard(); }}
 
 // Level system: identical formula to app.py / zyron_bot.py
 let econ=null;   // economy table sent by /api/auth: price, USD requirements, yield/fee parameters (the server decides, the app only shows)
@@ -328,7 +330,7 @@ function renderEcon(){
   if(g('wdRulesEl')) g('wdRulesEl').textContent=t('wdRules')(econ);
   if(g('swapPriceEl')) g('swapPriceEl').textContent=t('swapPrice')(econ);
   if(g('wdInfo')) g('wdInfo').textContent=t('wdInfo')(state);
-  if(g('swapOut')) g('swapOut').textContent=t('swapOut')(parseFloat((g('swapAmt')||{}).value||'0')*p);
+  if(g('swapOut')) g('swapOut').textContent=t('swapOut')(parseFloat((g('swapAmt')||{}).value||'0')*((window.zp&&window.zp.ok&&window.zp.usd)||0));
 }
 function render(){
   const lvl=Math.max(1,state.level||1);   // computed by the server, never below 1 (level 1 is free)
@@ -355,6 +357,7 @@ function render(){
   document.getElementById('pct').textContent=Math.floor(ni.pct)+'%';
   document.getElementById('nextTxt').textContent=lvl>=500?t('maxLevel'):t('nextTxt')(ni.req-holdBase(),ni.next);
   document.getElementById('refInfo').textContent=t('refs')(state);
+  { const rr=document.getElementById('refRule'); if(rr) rr.textContent=t('refRule')((econ&&econ.refBonus)||1000); }
   document.getElementById('refLink').value=`https://t.me/ZyronMinerBot?start=${userId||''}`;
   document.getElementById('boostTxt').textContent=t('boost')(state);
   document.getElementById('stLevel').textContent=`${lvl} / 500`;
@@ -503,7 +506,7 @@ async function doCheckin(el){
 }
 async function loadLeaderboard(){
   const box=document.getElementById('lbList'); if(!box) return;
-  const prizes=(econ&&econ.weeklyPrizes)||[5000,3000,2000], min=(econ&&econ.weeklyMin)||3;
+  const prizes=(econ&&econ.weeklyPrizes)||[100000,60000,30000], min=(econ&&econ.weeklyMin)||3;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let res=null;
   if(userId){ try{ res=await api('/api/leaderboard',{init_data:tg?.initData||''}); }catch(e){} }
@@ -533,6 +536,15 @@ async function doTask(k,el){
 function copyRef(){ const v=document.getElementById('refLink').value; if(navigator.clipboard?.writeText){ navigator.clipboard.writeText(v).then(()=>toast(t('copied'))).catch(()=>fallbackCopy(v)); } else fallbackCopy(v); }
 function fallbackCopy(v){ const i=document.createElement('textarea'); i.value=v; i.style.position='fixed'; i.style.opacity='0'; document.body.appendChild(i); i.select(); try{document.execCommand('copy');}catch(e){} i.remove(); toast(t('copied')); }
 function showStat(kind){ if(kind==='hour') toast(`⚡ ${((state.perDay||0)/24).toFixed(2)} ZYN ${t('perHour')}`); if(kind==='day') toast(`📅 ${fmtN(state.perDay||0)} ZYN ${t('perDay')}`); if(kind==='boost') toast(`↗ ${t('boost')(state)}`); }
+
+window.zp=null;
+function fmtUsd(x){ if(!(x>0)) return '0'; if(x>=1) return x.toFixed(4); return x.toFixed(Math.min(12,2-Math.floor(Math.log10(x)))); }
+function zpLine(l){ const z=window.zp;
+  if(!z||!z.ok||!(z.usd>0)) return l==='ar'?'السعر غير متاح الآن / لا توجد سيولة بعد':'Price unavailable / no liquidity yet';
+  let s=l==='ar'?('السعر الحي من STON.fi: 1 ZYN = $'+fmtUsd(z.usd)):('Live price from STON.fi: 1 ZYN = $'+fmtUsd(z.usd));
+  return s; }
+function zpOut(l,usd){ const z=window.zp; if(!z||!z.ok||!(z.usd>0)) return ''; if(!(usd>0)) return ''; return (l==='ar'?'القيمة التقريبية: $':'Approx. value: $')+fmtUsd(usd); }
+async function loadZynPrice(){ try{ const r=await fetch(API+'/api/zyn_price'); if(r.ok) window.zp=await r.json(); else window.zp=null; }catch(e){ window.zp=null; } renderEcon(); }
 function updateSwap(){ renderEcon(); }
 function jettonAddr(){ return (state&&state.jettonMaster)||JETTON_MASTER; }
 function openSwap(){ const u='https://app.ston.fi/swap?chartVisible=false&ft=TON&tt='+encodeURIComponent(jettonAddr()); try{ if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink){ Telegram.WebApp.openLink(u); return; } }catch(e){} window.open(u,'_blank'); }
