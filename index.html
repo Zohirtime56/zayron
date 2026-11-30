@@ -370,9 +370,10 @@ function render(){
 }
 
 function getDevId(){ try{ let d=localStorage.getItem('zyron_dev'); if(!d){ d=(crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()); localStorage.setItem('zyron_dev',d); } return d; }catch(e){ return ''; } }
+function errMsg(e){ const m=(e&&e.message)||''; return /^HTTP|Failed to fetch|NetworkError|Load failed/.test(m) ? ('⚠️ '+(/^HTTP/.test(m)?m:t('connErr'))) : t('connErr'); }
 async function api(path, body){
   const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({device:getDevId()},body))});
-  if(!r.ok) throw new Error('HTTP '+r.status);
+  if(!r.ok){ let m=''; try{ const j=await r.json(); m=j&&j.error?(': '+j.error):''; }catch(e){} throw new Error('HTTP '+r.status+' '+path+m); }
   return r.json();
 }
 function applyUser(u){ const keep=livePending(); Object.assign(state,u); if(state.mining){ state.pending=keep; } lastTickTime=Date.now(); }
@@ -403,7 +404,7 @@ async function claim(){
   try{
     const res = await api('/api/mine',{init_data:tg?.initData||'', action:'claim'});
     if(res.ok){ state.balance=res.balance; state.pending=res.pending; lastTickTime=Date.now(); toast(t('claimed')); }
-  }catch(e){ toast(t('connErr')); }
+  }catch(e){ toast(errMsg(e)); }
   render();
 }
 async function doWithdraw(){
@@ -418,7 +419,7 @@ async function doWithdraw(){
     const res = await api('/api/withdraw',{init_data:tg?.initData||'', amount:amt});
     if(res.ok){ state.balance=res.balance; state.pendingWithdraw=amt; state.pendingWithdrawStatus=res.queued?'queued':'pending'; if(res.queued){state.withdrawQueue={position:res.position};} msg.textContent=(res.queued?t('wdQueued')(res.position):t('wdSent'))+(res.net!==undefined&&res.net!==null?` (${fmtN(res.net)} ZYN)`:''); loadWithdrawals(); document.getElementById('wdBtn').disabled=false; }
     else { msg.textContent='❌ '+(res.error||''); document.getElementById('wdBtn').disabled=false; }
-  }catch(e){ msg.textContent=t('connErr'); document.getElementById('wdBtn').disabled=false; }
+  }catch(e){ msg.textContent=errMsg(e); document.getElementById('wdBtn').disabled=false; }
   render();
 }
 async function loadReferrals(){
@@ -455,7 +456,7 @@ async function buyBoost(){
     const res = await api('/api/boost',{init_data:tg?.initData||''});
     if(res.ok){ state.boost=res.boost; toast(`x${res.boost} ✅`); auth(); }
     else toast('❌ '+(res.error||''));
-  }catch(e){ toast(t('connErr')); }
+  }catch(e){ toast(errMsg(e)); }
   render();
 }
 const CH_URL='https://t.me/zayronb';
@@ -477,7 +478,7 @@ async function claimInvite(n,el){
     const res=await api('/api/invite_task',{init_data:tg?.initData||'', n:n});
     if(res.ok){ toast(`+${Number(res.reward).toLocaleString()} ZYN ✅`); auth(); }
     else { toast('❌ '+(res.error||'')); if(el) el.disabled=false; auth(); }
-  }catch(e){ toast(t('connErr')); if(el) el.disabled=false; }
+  }catch(e){ toast(errMsg(e)); if(el) el.disabled=false; }
 }
 (function(){ const _r=render; render=function(){ _r.apply(this,arguments); renderInviteTasks(); }; })();
 const PROOFS_URL='https://t.me/ZyronProofst';
@@ -498,7 +499,7 @@ async function doCheckin(el){
     const res=await api('/api/checkin',{init_data:tg?.initData||''});
     if(res.ok){ toast(`+${res.reward} ZYN ✅`); auth(); }
     else { toast('❌ '+(res.error||'')); auth(); }
-  }catch(e){ toast(t('connErr')); if(el) el.disabled=false; }
+  }catch(e){ toast(errMsg(e)); if(el) el.disabled=false; }
 }
 async function loadLeaderboard(){
   const box=document.getElementById('lbList'); if(!box) return;
@@ -527,7 +528,7 @@ async function doTask(k,el){
     const res = await api('/api/task',{init_data:tg?.initData||'', task:k});
     if(res.ok){ toast(`+${res.reward} ZYN ✅`); auth(); }
     else { toast('❌ '+(res.error||'')); if(el) el.disabled=false; }
-  }catch(e){ toast(t('connErr')); if(el) el.disabled=false; }
+  }catch(e){ toast(errMsg(e)); if(el) el.disabled=false; }
 }
 function copyRef(){ const v=document.getElementById('refLink').value; if(navigator.clipboard?.writeText){ navigator.clipboard.writeText(v).then(()=>toast(t('copied'))).catch(()=>fallbackCopy(v)); } else fallbackCopy(v); }
 function fallbackCopy(v){ const i=document.getElementById('refLink'); i.select(); document.execCommand('copy'); toast(t('copied')); }
@@ -614,7 +615,7 @@ async function doUnlock(){
     const r=await api('/api/unlock_request',{init_data:tg?.initData||'', amount:v?parseFloat(v):null});
     if(!r.ok){ toast(r.error||t('connErr')); return; }
     state.unlockPending=r.request; toast(t('unlockSent'));
-  }catch(e){ toast(t('connErr')); }
+  }catch(e){ toast(errMsg(e)); }
   render();
 }
 // ---------- Levels modal ----------
